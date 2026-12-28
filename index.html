@@ -1,0 +1,42 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Casa 2.0</title><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#070a1a">
+<link rel="apple-touch-icon" href="icon-192.png">
+<style>
+*{box-sizing:border-box}
+body{margin:0;padding:16px 12px 60px;background:radial-gradient(circle at 20% 0,#1b1650,#070a1a 60%) fixed;color:#eef3ff;font:18px/1.35 system-ui,sans-serif}
+main{max-width:900px;margin:auto}
+h1{margin:0;font-size:30px;letter-spacing:4px;text-transform:uppercase;text-shadow:0 0 14px #22e4ff}
+h2{font-size:20px;margin:22px 0 8px;letter-spacing:2px;text-transform:uppercase;color:#22e4ff}
+button{font:inherit;color:#eef3ff;background:#141a3d;border:1px solid #22e4ff88;border-radius:12px;padding:10px 14px;min-height:46px;cursor:pointer}
+button:hover{box-shadow:0 0 14px #22e4ff66}
+.bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:10px 0}
+#estado{font-size:15px;color:#ffd166}
+.score{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px}
+.score div{border:2px solid var(--c);border-radius:16px;padding:10px;box-shadow:inset 0 0 22px color-mix(in srgb,var(--c) 30%,transparent)}
+.score b{display:block;font-size:34px}
+#balanza{display:flex;height:14px;border-radius:9px;overflow:hidden;margin-top:10px;box-shadow:0 0 12px #22e4ff55}
+#balanza i{transition:flex-grow .5s;background:var(--c)}
+.lanes{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(140px,1fr);gap:8px;overflow-x:auto}
+.lane{border:1px dashed color-mix(in srgb,var(--c) 60%,transparent);border-radius:14px;padding:6px;min-height:80px}
+.lane.over{background:color-mix(in srgb,var(--c) 28%,transparent);border-style:solid}
+.lane h3{margin:2px 4px 8px;font-size:16px;color:var(--c)}
+.card{display:flex;align-items:center;gap:4px;margin-bottom:6px;border-radius:12px;border:1px solid var(--c);background:#10163a;box-shadow:0 0 10px color-mix(in srgb,var(--c) 40%,transparent)}
+.card .g{touch-action:none;cursor:grab;padding:12px 8px;font-size:22px;color:var(--c);user-select:none}
+.card .n{flex:1;padding:8px 0;overflow-wrap:anywhere}
+.card small{padding:0 8px;color:var(--c);font-weight:700}
+.lock{opacity:.45}.lock .g{visibility:hidden}
+.ghost{position:fixed;pointer-events:none;z-index:9;transform:rotate(4deg) scale(1.05);width:200px;background:#1d2766}
+details summary{cursor:pointer}
+dialog{background:#10163a;color:#eef3ff;border:2px solid #22e4ff;border-radius:18px;max-width:340px;width:92%}
+dialog button{display:block;width:100%;margin-top:8px;text-align:left}
+.chispa{position:fixed;width:8px;height:8px;border-radius:50%;pointer-events:none;transition:all .7s ease-out}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}.chispa{display:none}}
+</style></head><body><main>
+<h1>Casa 2.0</h1><div id="estado"></div>
+<div class="bar"><button id="ant">◀</button><strong id="sem"></strong><button id="sig">▶</button></div>
+<div class="score" id="score"></div><div id="balanza"></div>
+<div class="bar"><button id="sortear">🎲 Sortear días futuros</button><button id="mas">＋ Persona</button><button id="inv">🔗 Invitar</button></div>
+<div id="dias"></div></main><dialog id="dlg"></dialog>
+<script src="config.js"></script><script src="plantilla.js"></script><script src="app.js"></script>
+</body></html>
