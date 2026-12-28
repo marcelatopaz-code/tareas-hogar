@@ -26,6 +26,9 @@ button:hover{box-shadow:0 0 14px #22e4ff66}
 .card .n{flex:1;padding:8px 0;overflow-wrap:anywhere}
 .card small{padding:0 8px;color:var(--c);font-weight:700}
 .lock{opacity:.45}.lock .g{visibility:hidden}
+.card .ok{min-width:46px;padding:0;margin:3px;border-color:var(--c)}
+.card.hecha{background:#12733a;border-color:#8dff6a}.card.hecha .g,.card.hecha small{color:#eef3ff}.card.hecha .ok{background:#8dff6a;color:#06240f}
+.card{flex-wrap:wrap}.card .n{order:-1;flex:1 0 100%;padding:8px 10px 0}.card .ok{margin-left:auto}
 .ghost{position:fixed;pointer-events:none;z-index:9;transform:rotate(4deg) scale(1.05);width:200px;background:#1d2766}
 details summary{cursor:pointer}
 dialog{background:#10163a;color:#eef3ff;border:2px solid #22e4ff;border-radius:18px;max-width:340px;width:92%}
@@ -35,7 +38,7 @@ dialog button{display:block;width:100%;margin-top:8px;text-align:left}
 </style></head><body><main>
 <h1>Casa 2.0</h1><div id="estado"></div>
 <div class="bar"><button id="ant">◀</button><strong id="sem"></strong><button id="sig">▶</button></div>
-<div class="score" id="score"></div><div id="balanza"></div>
+<div class="score" id="score"></div><div id="balanza"></div><p id="acum"></p>
 <div class="bar"><button id="sortear">🎲 Sortear semana</button><button id="mas">＋ Persona</button><button id="inv">🔗 Invitar</button></div>
 <div id="dias"></div></main><dialog id="dlg"></dialog>
 <script src="config.js"></script><script src="plantilla.js"></script><script src="app.js"></script>
