@@ -80,10 +80,10 @@ dias.addEventListener('click',e=>{
   d.showModal();
 });
 $('#sortear').onclick=()=>{
-  const libres=cards.filter(c=>futuro(c.dia));
-  if(!libres.length)return alert('No quedan días futuros en esta semana. Pasa a la siguiente con ▶.');
-  if(!confirm('Se repartirán al azar las tarjetas de los días futuros, equilibrando puntos. ¿Seguimos?'))return;
-  const tot=personas.map((_,i)=>cards.filter(c=>c.persona===i&&!futuro(c.dia)).reduce((a,c)=>a+c.puntos,0));
+  const libres=cards.slice();
+  if(!libres.length)return;
+  if(!confirm('Se repartirán al azar las tarjetas de toda la semana, equilibrando puntos. ¿Seguimos?'))return;
+  const tot=personas.map(()=>0);
   mover(libres.map(c=>({c,r:Math.random()})).sort((a,b)=>b.c.puntos-a.c.puntos||a.r-b.r).map(({c})=>{
     const min=Math.min(...tot),op=tot.map((v,i)=>v===min?i:-1).filter(i=>i>=0),p=op[Math.random()*op.length|0];
     tot[p]+=c.puntos;return{id:c.id,dia:c.dia,persona:p}}));
