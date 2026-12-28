@@ -31,7 +31,7 @@ async function cargar(){
   }catch{aviso('Sin conexión con la nube: no se puede sincronizar.')}
 }
 async function mover(movs){
-  movs=movs.filter(m=>{const c=cards.find(c=>c.id===m.id);return c&&futuro(c.dia)&&futuro(m.dia)});
+  movs=movs.filter(m=>{const c=cards.find(c=>c.id===m.id);return c});
   if(!movs.length)return;
   turno++;
   for(const m of movs)Object.assign(cards.find(c=>c.id===m.id),m);
@@ -48,17 +48,17 @@ function pintar(){
   $('#balanza').innerHTML=pts.map((v,i)=>`<i style="--c:${COL[i%6]};flex:${v} 0 0"></i>`).join('');
   const abiertos=new Set([...document.querySelectorAll('details[open]')].map(e=>e.dataset.k));
   $('#dias').innerHTML=DIAS.map((n,d)=>{
-    const fut=futuro(d), cuerpo=`<div class="lanes">${personas.map((p,i)=>`<div class="lane" data-d="${d}" data-p="${i}" style="--c:${COL[i%6]}"><h3>${esc(p)} · ${cards.filter(c=>c.dia===d&&c.persona===i).reduce((a,c)=>a+c.puntos,0)}</h3>${cards.filter(c=>c.dia===d&&c.persona===i).map(c=>`<div class="card ${fut?'':'lock'}" data-id="${c.id}"><span class="g">⠿</span><span class="n">${esc(c.nombre)}</span><small>${c.puntos}</small></div>`).join('')}</div>`).join('')}</div>`;
+    const fut=futuro(d), cuerpo=`<div class="lanes">${personas.map((p,i)=>`<div class="lane" data-d="${d}" data-p="${i}" style="--c:${COL[i%6]}"><h3>${esc(p)} · ${cards.filter(c=>c.dia===d&&c.persona===i).reduce((a,c)=>a+c.puntos,0)}</h3>${cards.filter(c=>c.dia===d&&c.persona===i).map(c=>`<div class="card" data-id="${c.id}"><span class="g">⠿</span><span class="n">${esc(c.nombre)}</span><small>${c.puntos}</small></div>`).join('')}</div>`).join('')}</div>`;
     const t=`${n} ${f(mas(L,d))}`, k=iso(mas(L,d));
-    return fut?`<h2>${t}</h2>${cuerpo}`:`<details data-k="${k}" ${abiertos.has(k)?'open':''}><summary><h2 style="display:inline-block">🔒 ${t}</h2></summary>${cuerpo}</details>`;
+    return fut?`<h2>${t}</h2>${cuerpo}`:`<details data-k="${k}" ${abiertos.has(k)?'open':''}><summary><h2 style="display:inline-block">${t}</h2></summary>${cuerpo}</details>`;
   }).join('');
 }
 function chispas(x,y){for(let i=0;i<18;i++){const e=document.createElement('i');e.className='chispa';e.style.cssText=`left:${x}px;top:${y}px;background:${COL[i%6]}`;document.body.append(e);requestAnimationFrame(()=>requestAnimationFrame(()=>{e.style.transform=`translate(${Math.cos(i/18*6.28)*80}px,${Math.sin(i/18*6.28)*80}px)`;e.style.opacity=0}));setTimeout(()=>e.remove(),800)}}
 // arrastrar (mouse y dedo)
 const dias=$('#dias');
-const lane=(x,y)=>{const l=document.elementFromPoint(x,y)?.closest('.lane');return l&&futuro(+l.dataset.d)?l:null};
+const lane=(x,y)=>{const l=document.elementFromPoint(x,y)?.closest('.lane');return l||null};
 dias.addEventListener('pointerdown',e=>{
-  const g=e.target.closest('.g');if(!g||arrastre)return;const c=g.parentElement;if(c.classList.contains('lock'))return;
+  const g=e.target.closest('.g');if(!g||arrastre)return;const c=g.parentElement;
   e.preventDefault();const ghost=c.cloneNode(true);ghost.classList.add('ghost');document.body.append(ghost);
   arrastre={id:c.dataset.id,ghost,x:e.clientX,y:e.clientY};sigue();
   const tic=setInterval(()=>{if(!arrastre)return clearInterval(tic);if(arrastre.y<80)scrollBy(0,-14);else if(arrastre.y>innerHeight-80)scrollBy(0,14);sigue()},30);
@@ -73,9 +73,9 @@ function soltar(e){
 addEventListener('pointerup',soltar);addEventListener('pointercancel',soltar);
 // alternativa sin arrastrar: tocar el nombre
 dias.addEventListener('click',e=>{
-  const n=e.target.closest('.n');if(!n||n.parentElement.classList.contains('lock'))return;
+  const n=e.target.closest('.n');if(!n)return;
   const c=cards.find(c=>c.id===n.parentElement.dataset.id),d=$('#dlg');
-  d.innerHTML=`<strong>${esc(c.nombre)}</strong>`+DIAS.map((x,i)=>futuro(i)?personas.map((p,j)=>`<button data-d="${i}" data-p="${j}">${x} · ${esc(p)}</button>`).join(''):'').join('')+'<button>Cancelar</button>';
+  d.innerHTML=`<strong>${esc(c.nombre)}</strong>`+DIAS.map((x,i)=>personas.map((p,j)=>`<button data-d="${i}" data-p="${j}">${x} · ${esc(p)}</button>`).join('')).join('')+'<button>Cancelar</button>';
   d.onclick=ev=>{const b=ev.target.closest('button');if(!b)return;d.close();if(b.dataset.d)mover([{id:c.id,dia:+b.dataset.d,persona:+b.dataset.p}])};
   d.showModal();
 });
